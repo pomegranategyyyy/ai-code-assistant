@@ -1,0 +1,164 @@
+## 项目结构说明
+
+- `frontend/`：前端应用，基于 Vue 3 + TypeScript
+- `backend/`：后端服务，基于 FastAPI
+- `sandbox/`：多语言代码执行沙箱
+- `docker/`：本地开发与容器编排配置
+- `docs/`：项目设计文档与开发规范
+- `scripts/`：项目初始化、开发、检查脚本
+- `.github/workflows/`：CI 工作流配置
+
+ai-code-assistant/
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── api/
+│   │   │   ├── auth.ts
+│   │   │   ├── task.ts
+│   │   │   └── model.ts
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   ├── common/
+│   │   │   │   ├── BaseHeader.vue
+│   │   │   │   ├── BaseEmpty.vue
+│   │   │   │   └── LoadingState.vue
+│   │   │   └── layouts/
+│   │   │       ├── AppLayout.vue
+│   │   │       └── ThreePaneLayout.vue
+│   │   ├── router/
+│   │   │   └── index.ts
+│   │   ├── stores/
+│   │   │   ├── auth.ts
+│   │   │   ├── task.ts
+│   │   │   └── workspace.ts
+│   │   ├── styles/
+│   │   │   └── index.css
+│   │   ├── types/
+│   │   │   ├── api.ts
+│   │   │   ├── auth.ts
+│   │   │   ├── task.ts
+│   │   │   └── model.ts
+│   │   ├── utils/
+│   │   │   ├── request.ts
+│   │   │   ├── format.ts
+│   │   │   └── error.ts
+│   │   ├── views/
+│   │   │   ├── auth/
+│   │   │   │   └── LoginView.vue
+│   │   │   ├── dashboard/
+│   │   │   │   └── DashboardView.vue
+│   │   │   ├── tasks/
+│   │   │   │   └── TaskHistoryView.vue
+│   │   │   └── workspace/
+│   │   │       └── WorkspaceView.vue
+│   │   ├── App.vue
+│   │   └── main.ts
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── vite.config.ts
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── v1/
+│   │   │       ├── endpoints/
+│   │   │       │   ├── auth.py
+│   │   │       │   ├── models.py
+│   │   │       │   ├── tasks.py
+│   │   │       │   ├── executions.py
+│   │   │       │   └── reports.py
+│   │   │       └── router.py
+│   │   ├── core/
+│   │   │   └── config.py
+│   │   ├── db/
+│   │   │   ├── base.py
+│   │   │   └── session.py
+│   │   ├── models/
+│   │   │   ├── user.py
+│   │   │   ├── task.py
+│   │   │   ├── task_version.py
+│   │   │   ├── execution.py
+│   │   │   ├── test_case.py
+│   │   │   ├── test_result.py
+│   │   │   └── report.py
+│   │   ├── repositories/
+│   │   │   ├── user_repository.py
+│   │   │   ├── task_repository.py
+│   │   │   ├── execution_repository.py
+│   │   │   └── report_repository.py
+│   │   ├── schemas/
+│   │   │   ├── common.py
+│   │   │   ├── auth.py
+│   │   │   ├── user.py
+│   │   │   ├── task.py
+│   │   │   ├── execution.py
+│   │   │   ├── report.py
+│   │   │   └── model.py
+│   │   ├── services/
+│   │   │   ├── auth_service.py
+│   │   │   ├── task_service.py
+│   │   │   ├── model_service.py
+│   │   │   ├── execution_service.py
+│   │   │   └── report_service.py
+│   │   ├── utils/
+│   │   │   ├── security.py
+│   │   │   ├── pagination.py
+│   │   │   └── exceptions.py
+│   │   ├── workers/
+│   │   │   ├── celery_app.py
+│   │   │   └── task_jobs.py
+│   │   └── main.py
+│   ├── tests/
+│   │   ├── api/
+│   │   │   └── test_health.py
+│   │   ├── services/
+│   │   │   └── test_task_service.py
+│   │   └── integration/
+│   │       └── test_task_flow.py
+│   └── pyproject.toml
+│
+├── sandbox/
+│   ├── python/
+│   │   ├── Dockerfile
+│   │   └── runner.py
+│   ├── node/
+│   │   ├── Dockerfile
+│   │   └── runner.js
+│   ├── java/
+│   │   ├── Dockerfile
+│   │   └── runner.sh
+│   └── runner/
+│       └── README.md
+│
+├── docker/
+│   ├── docker-compose.dev.yml
+│   ├── frontend.Dockerfile
+│   └── backend.Dockerfile
+│
+├── docs/
+│   ├── README.md
+│   ├── requirements.md
+│   ├── project-overview.md
+│   ├── architecture.md
+│   ├── backend-spec.md
+│   ├── frontend-spec.md
+│   ├── api-design.md
+│   ├── db-design.md
+│   ├── sandbox-design.md
+│   ├── testing-strategy.md
+│   ├── deployment.md
+│   ├── coding-guidelines.md
+│   └── development-workflow.md
+│
+├── scripts/
+│   ├── bootstrap.sh
+│   ├── dev.sh
+│   └── lint.sh
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── .env.example
+├── .gitignore
+└── README.md
